@@ -30,7 +30,7 @@ export const DEFAULT_FEATURE_LISTS: Record<'standard' | 'premium' | 'ultimate', 
       'Fees management and online payment',
       'Attendance, including gate check-in',
       'Secure pickup',
-      'Communication book and messaging',
+      'Messages and announcements to parents',
       'Email and bulk SMS',
       'Student and parent portal',
       'User and privilege management',
@@ -198,7 +198,7 @@ export const DEFAULT_ADDONS: AddonInput[] = [
   { code: 'extra-training', name: 'Extra staff training', description: 'Another day of on-site or online training for your staff.', pricing: 'FIXED', priceKobo: 30_000_00, unitLabel: 'per day', isActive: true, sortOrder: 2 },
   { code: 'curriculum-setup', name: 'Curriculum setup', description: 'We load your own curriculum and schemes of work.', pricing: 'QUOTE', priceKobo: null, unitLabel: null, isActive: true, sortOrder: 3 },
   { code: 'extra-branch', name: 'Extra school arm or branch setup', description: 'Setting up another campus or school arm on your account.', pricing: 'QUOTE', priceKobo: null, unitLabel: 'per branch', isActive: true, sortOrder: 4 },
-  { code: 'extra-storage', name: 'Extra storage', description: 'More space for files, videos and recordings.', pricing: 'QUOTE', priceKobo: null, unitLabel: null, isActive: true, sortOrder: 5 },
+  { code: 'extra-storage', name: 'Extra storage', description: 'More space for files, videos and recordings.', pricing: 'QUOTE', priceKobo: null, unitLabel: null, isActive: false, sortOrder: 5 },
 ];
 
 export const ADDON_ORDER_STATUSES = ['REQUESTED', 'INVOICED', 'DECLINED', 'CANCELLED'] as const;

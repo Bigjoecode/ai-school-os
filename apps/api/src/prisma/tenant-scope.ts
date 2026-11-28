@@ -15,6 +15,7 @@ import { currentTenantId } from '../common/request-context';
 export const TENANT_MODELS = new Set<string>([
   'TenantBilling',
   'AddonOrder',
+  'CommBookEntry',
   'GameProfile',
   'GameRound',
   'LearningModule',

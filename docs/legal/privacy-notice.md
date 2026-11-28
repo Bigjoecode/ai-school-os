@@ -32,7 +32,7 @@ This notice explains how personal information about **students, parents and guar
 
 - Identity and school details: name, date of birth, gender, admission number, class and arm, house, photo, address, status (for example active or graduated).
 - Health and welfare (sensitive information): blood group, genotype, allergies, chronic conditions, medical notes, sick-bay visits, authorised pick-up people, exeats.
-- Learning: attendance, homework and hand-ins (which can include photos, videos or voice notes), scores, report cards, teacher remarks, behaviour and merit records, online exam answers, practice attempts, study plans, flashcards and topic mastery.
+- Learning: attendance, homework and hand-ins (which can include photos, videos or voice notes), scores, report cards, teacher remarks, behaviour and merit records, online exam answers, practice attempts, study plans, flashcards and topic mastery; notes between teachers and parents in the child's communication book (and when each was read or signed).
 - AI tutor (where the school uses it): the student's questions and the tutor's answers, voice clips when the student chooses to speak, and short learning notes the tutor keeps (for example "finds fractions hard").
 - Careers: interest-quiz answers and results, saved careers, planned subjects and courses, counsellor notes.
 - Other school services where used: library loans, transport, hostel, live class attendance, certificates, ID cards, admission applications, alumni details.
@@ -64,7 +64,7 @@ This notice explains how personal information about **students, parents and guar
 | Running the school | Admissions, classes, attendance, results, report cards, timetables | [PLACEHOLDER: e.g. performance of the school's contract with parents / the school's legitimate interests / legal obligation] |
 | Keeping children safe and well | Medical details, sick bay, pick-ups, behaviour | [PLACEHOLDER: e.g. vital interests; explicit consent of the parent for health data] |
 | Fees and payments | Invoices, receipts, online payment | [PLACEHOLDER: contract] |
-| Communicating with families | Announcements, reminders, weekly learning updates | [PLACEHOLDER: contract / legitimate interests] |
+| Communicating with families | Announcements, reminders, weekly learning updates, communication book notes | [PLACEHOLDER: contract / legitimate interests] |
 | Learning with AI (optional features) | AI tutor, parent AI assistant, WhatsApp assistant | [PLACEHOLDER: consent of the parent on behalf of the child] |
 | Employing staff | HR, payroll, leave | [PLACEHOLDER: employment contract / legal obligation] |
 | Security and preventing misuse | Audit log, two-step sign-in, rate limits | [PLACEHOLDER: legitimate interests / legal obligation] |

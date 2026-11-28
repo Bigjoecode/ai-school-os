@@ -245,6 +245,7 @@ export class SubjectExportService {
           P('GameRound', 'games_rounds.csv', 'EduGames rounds played', bySt),
           P('StudentMemory', 'ai_tutor_notes.csv', 'What the AI tutor remembers about how they learn', bySt),
           P('LearningUpdate', 'learning_updates.csv', 'Weekly learning updates to parents', bySt),
+          P('CommBookEntry', 'communication_book.csv', 'Communication book notes between the school and home', bySt),
           P('StudentEntitlement', 'ai_entitlements.csv', 'AI and exam-prep access', bySt),
           P('StudentAiUsage', 'ai_allowance_usage.csv', 'AI allowance usage', bySt),
           P('AiConversation', 'ai_conversations.csv', 'AI tutor and assistant conversations', convIds.length ? { id: { in: convIds } } : null),
@@ -269,6 +270,7 @@ export class SubjectExportService {
         parts: [
           P('Guardian', 'guardian.csv', 'Parent / guardian record, including consent', { id: g.id }),
           P('StudentGuardian', 'children_links.csv', 'Links to their children (see the children’s own exports for their data)', { guardianId: g.id }),
+          P('CommBookEntry', 'communication_book_notes.csv', 'Notes they wrote or signed in their children’s communication books', g.userId ? { OR: [{ authorUserId: g.userId, side: 'HOME' }, { seenByUserId: g.userId, side: 'SCHOOL' }] } : null),
           P('Delivery', 'messages_received.csv', 'Messages sent to them (email, SMS, WhatsApp, in-app)', { guardianId: g.id }),
           P('WhatsAppMessage', 'whatsapp_messages.csv', 'WhatsApp assistant messages', { guardianId: g.id }),
           P('ParentLineRequest', 'sms_ussd_requests.csv', 'Requests by SMS and USSD, and the replies sent', { guardianId: g.id }),

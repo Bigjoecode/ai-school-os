@@ -258,6 +258,7 @@ model Tenant {
   billing               TenantBilling?
   referral              TenantReferral?
   addonOrders           AddonOrder[]
+  commBookEntries       CommBookEntry[]
 
   @@map("tenants")
 }
@@ -772,6 +773,7 @@ model Student {
   resultCodes ResultAccessCode[]
   resultPins      ResultPin[]
   resultPinUses   ResultPinUse[]
+  commBookEntries CommBookEntry[]
 
   @@unique([tenantId, admissionNumber])
   @@index([tenantId, classArmId])
@@ -5053,4 +5055,32 @@ model PlanEnquiry {
 
   @@index([status, createdAt])
   @@map("plan_enquiries")
+}
+
+/// The communication book: a two-way notebook for each child between the school and home.
+model CommBookEntry {
+  id           String    @id @default(cuid())
+  tenantId     String
+  studentId    String
+  /// SCHOOL (a member of staff wrote it) or HOME (a parent or guardian).
+  side         String
+  authorUserId String?
+  /// Name and role as shown when it was written ("Ada Obi", "Class teacher").
+  authorName   String
+  authorRole   String?
+  body         String
+  /// The same id on every entry of one whole-class note.
+  batchId      String?
+  /// The other side read it: a parent signed a school note, or staff opened a parent's note.
+  seenAt       DateTime?
+  seenByUserId String?
+  seenByName   String?
+  createdAt    DateTime  @default(now())
+
+  tenant  Tenant  @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, studentId, createdAt])
+  @@index([tenantId, side, seenAt])
+  @@map("comm_book_entries")
 }

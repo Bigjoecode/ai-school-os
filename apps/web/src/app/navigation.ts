@@ -77,6 +77,7 @@ import {
   NotebookText,
   Wallet,
   Smartphone,
+  BookOpenText,
 } from 'lucide-react';
 import { Backpack, ClipboardCheck, CalendarCheck2, FileUp, FolderDown, GalleryVerticalEnd, Rocket, House, MessageCircleQuestion, School, Target, TrendingUp } from 'lucide-react';
 import { Stethoscope } from 'lucide-react';
@@ -151,6 +152,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { label: 'My school', to: '/school', icon: Backpack, anyOf: [['family.manage'], ['learning.use']], audience: 'family', keywords: 'portal child children overview summary fees owed' },
       // Read-only class timetable for families: shown whenever the school has published one (the plan feature pays for the generator).
       { label: 'Timetable', to: '/school/timetable', icon: CalendarClock, anyOf: [['family.manage'], ['learning.use']], audience: 'family', keywords: 'class timetable lessons periods today now next subjects teacher room week' },
+      { label: 'Communication book', to: '/school/book', icon: BookOpenText, feature: 'messaging', permission: 'family.manage', audience: 'family', keywords: 'communication book diary teacher notes sign reply write to teacher' },
       { label: 'Learning updates', to: '/school/learning', icon: Sparkles, anyOf: [['family.manage'], ['learning.use']], audience: 'family', keywords: 'weekly update how my child is learning progress topics strong improving attention' },
       { label: 'Attendance', to: '/school/attendance', icon: CalendarCheck, anyOf: [['family.manage'], ['learning.use']], audience: 'family', keywords: 'present absent late register days' },
       { label: 'Results', to: '/school/results', icon: Trophy, anyOf: [['family.manage'], ['learning.use']], audience: 'family', keywords: 'report card grades position average term result' },
@@ -290,6 +292,7 @@ export const NAV_GROUPS: NavGroup[] = [
     label: 'Communication',
     items: [
       { label: 'Messages', to: '/messages', icon: MessagesSquare, feature: 'messaging', permission: 'comms.read', keywords: 'messaging bulk sms whatsapp email broadcast send parents staff delivery ussd short code feature phone' },
+      { label: 'Communication book', to: '/communication-book', icon: BookOpenText, feature: 'messaging', permission: 'commbook.write', keywords: 'communication book diary home school notes parents sign reply daily note' },
       { label: 'Noticeboard', to: '/noticeboard', icon: Megaphone, keywords: 'announcements news notices bulletin' },
       { label: 'Calendar', to: '/calendar', icon: CalendarDays, keywords: 'events term dates holidays exams pta school calendar' },
     ],

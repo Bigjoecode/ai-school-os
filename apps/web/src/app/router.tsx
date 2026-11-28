@@ -176,6 +176,8 @@ const PortalReportCardPage = lazy(() => import('@/features/portal/results-page')
 const PortalCalendarPage = lazy(() => import('@/features/portal/calendar-page'));
 const PortalDownloadsPage = lazy(() => import('@/features/portal/downloads-page'));
 const PortalWelfarePage = lazy(() => import('@/features/portal/welfare-page'));
+const PortalBookPage = lazy(() => import('@/features/portal/book-page'));
+const CommBookStaffPage = lazy(() => import('@/features/comm-book/staff-page'));
 const PortalLearningUpdatesPage = lazy(() => import('@/features/portal/learning-updates'));
 const PortalLearningUpdatePage = lazy(() => import('@/features/portal/learning-updates').then((m) => ({ default: m.PortalLearningUpdatePage })));
 const BehaviourPage = lazy(() => import('@/features/welfare/behaviour-page'));
@@ -776,6 +778,7 @@ export const router = createBrowserRouter(withRouteErrors([
           ['messages/whatsapp', 'comms.read', <WhatsappAssistantPage key="whatsapp-assistant" />],
           ['messages/sms-ussd', 'comms.read', <ParentLinesPage key="parent-lines" />],
           ['messages/birthdays', 'comms.manage', <BirthdaysPage key="birthdays" />],
+          ['communication-book', 'commbook.write', <CommBookStaffPage key="comm-book" />],
           ['messages/:id', 'comms.read', <BroadcastPage key="broadcast" />],
           ['messages/:id/edit', 'comms.send', <ComposePage key="compose-edit" />],
         ] as const
@@ -956,6 +959,8 @@ export const router = createBrowserRouter(withRouteErrors([
       // Fees and the Careers tab are for parents only.
       ...(
         [
+          ['school/book', <PortalRedirect key="p-book" section="book" />],
+          ['school/book/:studentId', <PortalBookPage key="p-book-one" />],
           ['school/fees', <PortalRedirect key="p-fee" section="fees" />],
           ['school/fees/:studentId', <PortalFeesPage key="p-fees" />],
           ['school/fees/:studentId/receipt/:paymentId', <PortalReceiptPage key="p-receipt" />],

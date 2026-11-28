@@ -10,7 +10,7 @@ This note says honestly what AI School OS keeps today and for how long, and list
 
 | Data | Current behaviour | Period to set |
 |---|---|---|
-| Student records (profile, health, attendance, results, report cards, behaviour, sick bay, homework) | Kept while the school uses the platform. Students who leave are marked withdrawn or graduated, not deleted, so transcripts and results can still be produced. | [PLACEHOLDER: e.g. results/transcripts permanently; health and welfare records N years after the child leaves] |
+| Student records (profile, health, attendance, results, report cards, behaviour, sick bay, homework, communication book notes) | Kept while the school uses the platform. Students who leave are marked withdrawn or graduated, not deleted, so transcripts and results can still be produced. | [PLACEHOLDER: e.g. results/transcripts permanently; health and welfare records N years after the child leaves] |
 | Parent and guardian records | Kept while linked to a student. | [PLACEHOLDER: e.g. N years after the last child leaves] |
 | Staff records, HR and payroll | Kept while the school uses the platform; staff who leave are marked exited. Staff records can be deleted by the school. | [PLACEHOLDER: e.g. payroll and tax records for the period required by tax law] |
 | Fees, invoices and payments | Kept while the school uses the platform. | [PLACEHOLDER: e.g. the period required for accounting/tax records] |

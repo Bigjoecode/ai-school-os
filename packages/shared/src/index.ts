@@ -99,3 +99,4 @@ export * from './simulators/phy-mechanics';
 export * from './simulators/phy-thermal';
 export * from './simulators/phy-magnetism';
 export * from './simulators/gen-practical';
+export * from './comm-book';

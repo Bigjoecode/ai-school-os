@@ -50,14 +50,14 @@ export const SYSTEM_ROLES: SystemRoleDefinition[] = [
       'ai.use',
       'ai.admin',
       'audit.read',
-      'library.read', 'inventory.read', 'transport.read', 'hostel.read', 'reception.read', 'documents.issue', 'comms.read', 'comms.send', 'comms.manage', 'announcements.manage', 'events.manage', 'live.read', 'live.manage', 'homework.manage', 'website.manage', 'support.use', 'sponsorship.manage', 'knowledge.manage', 'admissions.read', 'admissions.manage', 'lessons.approve', 'welfare.read', 'behaviour.manage', 'health.manage', 'alumni.read', 'alumni.manage',
+      'library.read', 'inventory.read', 'transport.read', 'hostel.read', 'reception.read', 'documents.issue', 'comms.read', 'comms.send', 'comms.manage', 'announcements.manage', 'events.manage', 'commbook.write', 'commbook.manage', 'live.read', 'live.manage', 'homework.manage', 'website.manage', 'support.use', 'sponsorship.manage', 'knowledge.manage', 'admissions.read', 'admissions.manage', 'lessons.approve', 'welfare.read', 'behaviour.manage', 'health.manage', 'alumni.read', 'alumni.manage',
     ],
   },
   {
     key: 'vice_principal',
     name: 'Vice Principal',
     description: 'Supports the principal across academics and discipline.',
-    permissions: [...readCore, 'academics.manage', 'students.manage', 'curriculum.read', 'curriculum.manage', 'lessons.read', 'lessons.manage', 'assessment.read', 'assessment.manage', 'results.read', 'results.enter', 'results.publish', 'timetable.read', 'timetable.manage', 'attendance.read', 'attendance.take', 'attendance.manage', 'hr.read', 'hr.self', 'ai.use', 'library.read', 'transport.read', 'hostel.read', 'reception.read', 'documents.issue', 'comms.read', 'comms.send', 'announcements.manage', 'events.manage', 'live.read', 'live.manage', 'homework.manage', 'lessons.approve', 'welfare.read', 'behaviour.manage', 'health.manage'],
+    permissions: [...readCore, 'academics.manage', 'students.manage', 'curriculum.read', 'curriculum.manage', 'lessons.read', 'lessons.manage', 'assessment.read', 'assessment.manage', 'results.read', 'results.enter', 'results.publish', 'timetable.read', 'timetable.manage', 'attendance.read', 'attendance.take', 'attendance.manage', 'hr.read', 'hr.self', 'ai.use', 'library.read', 'transport.read', 'hostel.read', 'reception.read', 'documents.issue', 'comms.read', 'comms.send', 'announcements.manage', 'events.manage', 'commbook.write', 'commbook.manage', 'live.read', 'live.manage', 'homework.manage', 'lessons.approve', 'welfare.read', 'behaviour.manage', 'health.manage'],
   },
   {
     key: 'academic_coordinator',
@@ -69,7 +69,7 @@ export const SYSTEM_ROLES: SystemRoleDefinition[] = [
     key: 'teacher',
     name: 'Teacher',
     description: 'Teaches classes, records attendance and results.',
-    permissions: ['school.read', 'academics.read', 'students.read', 'guardians.read', 'curriculum.read', 'lessons.read', 'lessons.manage', 'assessment.read', 'assessment.manage', 'results.read', 'results.enter', 'timetable.read', 'attendance.read', 'attendance.take', 'hr.self', 'ai.use', 'library.read', 'comms.read', 'live.read', 'live.host', 'homework.manage', 'welfare.read', 'behaviour.manage'],
+    permissions: ['school.read', 'academics.read', 'students.read', 'guardians.read', 'curriculum.read', 'lessons.read', 'lessons.manage', 'assessment.read', 'assessment.manage', 'results.read', 'results.enter', 'timetable.read', 'attendance.read', 'attendance.take', 'hr.self', 'ai.use', 'library.read', 'comms.read', 'commbook.write', 'live.read', 'live.host', 'homework.manage', 'welfare.read', 'behaviour.manage'],
   },
   {
     key: 'accountant',

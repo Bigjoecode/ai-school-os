@@ -223,6 +223,8 @@ export const PERMISSION_GROUPS = [
       'comms.manage': 'Set up email, SMS and WhatsApp, and automations like birthday messages',
       'announcements.manage': 'Post and edit announcements',
       'events.manage': 'Add and edit events on the school calendar',
+      'commbook.write': 'Write in the communication books of the classes you lead or teach',
+      'commbook.manage': 'Read and write in every class’s communication books',
     },
   },
   {

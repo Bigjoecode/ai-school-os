@@ -184,6 +184,8 @@ export const addonSchema = z.object({
   priceKobo: z.number().int().min(0).max(1_000_000_000).nullable(),
   /** "per template", "per day"… */
   unitLabel: z.string().trim().max(40).nullish().transform((v) => v || null),
+  /** SMS pages each unit adds to the school's allowance for the term it is paid in (an SMS bundle); null for other add-ons. */
+  smsUnits: z.number().int().min(1).max(1_000_000).nullish().transform((v) => v ?? null),
   isActive: z.boolean(),
   sortOrder: z.number().int().min(0).max(1000).default(0),
 });
@@ -194,11 +196,13 @@ export interface AddonRow extends AddonInput {
 }
 
 export const DEFAULT_ADDONS: AddonInput[] = [
-  { code: 'template-customisation', name: 'Template customisation', description: 'A report card, result sheet or other document laid out to your school’s design.', pricing: 'FIXED', priceKobo: 50_000_00, unitLabel: 'per template', isActive: true, sortOrder: 1 },
-  { code: 'extra-training', name: 'Extra staff training', description: 'Another day of on-site or online training for your staff.', pricing: 'FIXED', priceKobo: 30_000_00, unitLabel: 'per day', isActive: true, sortOrder: 2 },
-  { code: 'curriculum-setup', name: 'Curriculum setup', description: 'We load your own curriculum and schemes of work.', pricing: 'QUOTE', priceKobo: null, unitLabel: null, isActive: true, sortOrder: 3 },
-  { code: 'extra-branch', name: 'Extra school arm or branch setup', description: 'Setting up another campus or school arm on your account.', pricing: 'QUOTE', priceKobo: null, unitLabel: 'per branch', isActive: true, sortOrder: 4 },
-  { code: 'extra-storage', name: 'Extra storage', description: 'More space for files, videos and recordings.', pricing: 'QUOTE', priceKobo: null, unitLabel: null, isActive: false, sortOrder: 5 },
+  { code: 'template-customisation', name: 'Template customisation', description: 'A report card, result sheet or other document laid out to your school’s design.', pricing: 'FIXED', priceKobo: 50_000_00, unitLabel: 'per template', smsUnits: null, isActive: true, sortOrder: 1 },
+  { code: 'extra-training', name: 'Extra staff training', description: 'Another day of on-site or online training for your staff.', pricing: 'FIXED', priceKobo: 30_000_00, unitLabel: 'per day', smsUnits: null, isActive: true, sortOrder: 2 },
+  { code: 'curriculum-setup', name: 'Curriculum setup', description: 'We load your own curriculum and schemes of work.', pricing: 'QUOTE', priceKobo: null, unitLabel: null, smsUnits: null, isActive: true, sortOrder: 3 },
+  { code: 'extra-branch', name: 'Extra school arm or branch setup', description: 'Setting up another campus or school arm on your account.', pricing: 'QUOTE', priceKobo: null, unitLabel: 'per branch', smsUnits: null, isActive: true, sortOrder: 4 },
+  { code: 'extra-storage', name: 'Extra storage', description: 'More space for files, videos and recordings.', pricing: 'QUOTE', priceKobo: null, unitLabel: null, smsUnits: null, isActive: false, sortOrder: 5 },
+  { code: 'extra-sms', name: 'Extra SMS bundle', description: '5,000 more SMS pages on the AI School OS line, added to this term’s allowance once paid.', pricing: 'FIXED', priceKobo: 20_000_00, unitLabel: 'per 5,000 pages', smsUnits: 5_000, isActive: true, sortOrder: 6 },
+  { code: 'data-migration', name: 'Data migration', description: 'We move your students and parents, staff and past results from your old system or spreadsheets into AI School OS.', pricing: 'FIXED', priceKobo: 20_000_00, unitLabel: 'per school', smsUnits: null, isActive: true, sortOrder: 7 },
 ];
 
 export const ADDON_ORDER_STATUSES = ['REQUESTED', 'INVOICED', 'DECLINED', 'CANCELLED'] as const;
@@ -299,6 +303,8 @@ export interface SmsAllowance {
   line: 'PLATFORM' | 'OWN' | 'NONE';
   unitsPerStudent: number;
   billedStudents: number;
+  /** Pages from SMS bundles paid for this term (already counted in allowance). */
+  bought: number;
   allowance: number;
   used: number;
   left: number;

@@ -86,7 +86,7 @@ export class PricingService implements OnModuleInit {
   // ---------------------------------------------------------------- add-on catalogue
 
   private addonRow(a: Addon): AddonRow {
-    return { id: a.id, code: a.code, name: a.name, description: a.description, pricing: a.pricing as AddonRow['pricing'], priceKobo: a.priceKobo, unitLabel: a.unitLabel, isActive: a.isActive, sortOrder: a.sortOrder };
+    return { id: a.id, code: a.code, name: a.name, description: a.description, pricing: a.pricing as AddonRow['pricing'], priceKobo: a.priceKobo, unitLabel: a.unitLabel, smsUnits: a.smsUnits, isActive: a.isActive, sortOrder: a.sortOrder };
   }
 
   async addons(all = false): Promise<AddonRow[]> {
@@ -96,7 +96,8 @@ export class PricingService implements OnModuleInit {
 
   private checkAddon(body: AddonInput) {
     if (body.pricing === 'FIXED' && !body.priceKobo) throw new BadRequestException('A fixed-price add-on needs a price');
-    return { ...body, priceKobo: body.pricing === 'FIXED' ? body.priceKobo : null };
+    if (body.smsUnits && body.pricing !== 'FIXED') throw new BadRequestException('An SMS bundle needs a fixed price');
+    return { ...body, priceKobo: body.pricing === 'FIXED' ? body.priceKobo : null, smsUnits: body.smsUnits ?? null };
   }
 
   async createAddon(body: AddonInput) {
@@ -163,6 +164,12 @@ export class PricingService implements OnModuleInit {
     if (!addon) throw new BadRequestException('Choose one of the add-ons shown');
     const open = await this.prisma.root.addonOrder.count({ where: { tenantId, status: 'REQUESTED' } });
     if (open >= 10) throw new BadRequestException('You have 10 requests waiting for a reply already. We will be in touch soon.');
+    if (addon.smsUnits) {
+      // A bundle only adds pages on the AI School OS line; it would do nothing for a school on its own Termii account.
+      const own = await this.prisma.root.tenantIntegration.findUnique({ where: { tenantId_provider: { tenantId, provider: 'termii' } }, select: { tenantId: true } });
+      if (own) throw new BadRequestException('Your school sends SMS through its own Termii account, so buy SMS units from Termii directly.');
+      if (!this.platformLineConfigured()) throw new BadRequestException('SMS bundles are not available yet. Contact us to arrange SMS for your school.');
+    }
     let order = await this.prisma.root.addonOrder.create({ data: { tenantId, addonId: addon.id, quantity: input.quantity, note: input.note, requestedById: userId } });
     if (addon.pricing === 'FIXED' && addon.priceKobo) {
       const amount = addon.priceKobo * input.quantity;
@@ -317,6 +324,21 @@ export class PricingService implements OnModuleInit {
     return { start, end: addMonths(start, 4) };
   }
 
+  /** SMS pages from bundles whose invoice was paid inside this allowance window (unused pages do not roll over). */
+  private async boughtSmsUnits(tenantId: string, start: Date, end: Date): Promise<number> {
+    const orders = await this.prisma.root.addonOrder.findMany({
+      where: { tenantId, status: 'INVOICED', invoiceId: { not: null }, addon: { smsUnits: { not: null } } },
+      select: { quantity: true, invoiceId: true, addon: { select: { smsUnits: true } } },
+    });
+    if (!orders.length) return 0;
+    const paid = await this.prisma.root.platformInvoice.findMany({
+      where: { id: { in: orders.map((o) => o.invoiceId!) }, tenantId, status: 'PAID', paidAt: { gte: start, lt: end } },
+      select: { id: true },
+    });
+    const ok = new Set(paid.map((p) => p.id));
+    return orders.reduce((n, o) => n + (ok.has(o.invoiceId!) ? o.quantity * (o.addon.smsUnits ?? 0) : 0), 0);
+  }
+
   async smsAllowance(tenantId: string, at = new Date()): Promise<SmsAllowance> {
     const [tenant, sub, own, settings, rules, active] = await Promise.all([
       this.prisma.root.tenant.findUniqueOrThrow({ where: { id: tenantId }, select: { createdAt: true, plan: { select: { smsUnitsPerStudent: true, minStudents: true } } } }),
@@ -333,8 +355,9 @@ export class PricingService implements OnModuleInit {
     const used = (
       await this.prisma.root.delivery.aggregate({ where: { tenantId, channel: 'SMS', status: 'SENT', createdAt: { gte: w.start, lt: w.end } }, _sum: { units: true } })
     )._sum.units ?? 0;
-    const line: SmsAllowance['line'] = own ? 'OWN' : this.platformLineConfigured() && per > 0 ? 'PLATFORM' : 'NONE';
-    const allowance = per * billed;
+    const bought = await this.boughtSmsUnits(tenantId, w.start, w.end);
+    const line: SmsAllowance['line'] = own ? 'OWN' : this.platformLineConfigured() && (per > 0 || bought > 0) ? 'PLATFORM' : 'NONE';
+    const allowance = per * billed + bought;
     const pct = allowance ? Math.round((used / allowance) * 100) : 0;
     const overUnits = line === 'PLATFORM' ? Math.max(0, used - allowance) : 0;
     return {
@@ -342,6 +365,7 @@ export class PricingService implements OnModuleInit {
       line,
       unitsPerStudent: per,
       billedStudents: billed,
+      bought,
       allowance,
       used,
       left: Math.max(0, allowance - used),
@@ -352,7 +376,7 @@ export class PricingService implements OnModuleInit {
       overageKobo: settings.smsOverageKobo,
       overUnits,
       overCostKobo: settings.smsOverage === 'BILL' ? overUnits * settings.smsOverageKobo : 0,
-      warning: per > 0 && line !== 'OWN' ? (pct >= 100 ? 'USED_UP' : pct >= 80 ? 'NEAR' : null) : null,
+      warning: (per > 0 || bought > 0) && line !== 'OWN' ? (pct >= 100 ? 'USED_UP' : pct >= 80 ? 'NEAR' : null) : null,
     };
   }
 
@@ -360,7 +384,7 @@ export class PricingService implements OnModuleInit {
   private async lendSmsLine(tenantId: string) {
     if (!this.platformLineConfigured()) return null;
     const a = await this.smsAllowance(tenantId);
-    if (!a.included || a.line !== 'PLATFORM') return null;
+    if ((!a.included && !a.bought) || a.line !== 'PLATFORM') return null;
     if (a.overage === 'BLOCK' && a.used >= a.allowance) return null;
     const e = env();
     return { senderId: e.PLATFORM_TERMII_SENDER_ID!, dnd: e.PLATFORM_TERMII_DND, apiKey: e.PLATFORM_TERMII_API_KEY! };

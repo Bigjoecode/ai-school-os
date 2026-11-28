@@ -110,7 +110,7 @@ export class SignupService {
       readPricingSettings(this.prisma.root),
     ]);
     return {
-      addons: addons.map((a) => ({ id: a.id, code: a.code, name: a.name, description: a.description, pricing: a.pricing as 'FIXED' | 'QUOTE', priceKobo: a.priceKobo, unitLabel: a.unitLabel, isActive: a.isActive, sortOrder: a.sortOrder })),
+      addons: addons.map((a) => ({ id: a.id, code: a.code, name: a.name, description: a.description, pricing: a.pricing as 'FIXED' | 'QUOTE', priceKobo: a.priceKobo, unitLabel: a.unitLabel, smsUnits: a.smsUnits, isActive: a.isActive, sortOrder: a.sortOrder })),
       notes: pricing.notes,
       enabled: s.enabled && this.canEmail(),
       trialDays: s.trialDays,

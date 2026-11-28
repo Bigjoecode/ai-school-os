@@ -182,7 +182,7 @@ function Enquiries({ d }: { d: PricingConsole }) {
   );
 }
 
-const blankAddon: AddonInput = { code: '', name: '', description: null, pricing: 'FIXED', priceKobo: null, unitLabel: null, isActive: true, sortOrder: 0 };
+const blankAddon: AddonInput = { code: '', name: '', description: null, pricing: 'FIXED', priceKobo: null, unitLabel: null, smsUnits: null, isActive: true, sortOrder: 0 };
 
 function Catalogue({ addons }: { addons: AddonRow[] }) {
   const role = usePlatformRole();
@@ -232,12 +232,12 @@ function AddonDialog({ addon, onClose }: { addon: AddonRow | 'new' | null; onClo
   useEffect(() => {
     if (!addon) return;
     const base = addon === 'new' ? blankAddon : addon;
-    setV({ code: base.code, name: base.name, description: base.description, pricing: base.pricing, priceKobo: base.priceKobo, unitLabel: base.unitLabel, isActive: base.isActive, sortOrder: base.sortOrder });
+    setV({ code: base.code, name: base.name, description: base.description, pricing: base.pricing, priceKobo: base.priceKobo, unitLabel: base.unitLabel, smsUnits: base.smsUnits ?? null, isActive: base.isActive, sortOrder: base.sortOrder });
     setPrice(base.priceKobo ? String(base.priceKobo / 100) : '');
   }, [addon]);
   const save = useMutation({
     mutationFn: () => {
-      const body = { ...v, priceKobo: v.pricing === 'FIXED' ? toKobo(price) : null };
+      const body = { ...v, priceKobo: v.pricing === 'FIXED' ? toKobo(price) : null, smsUnits: v.pricing === 'FIXED' ? v.smsUnits : null };
       return addon === 'new' ? api.post('/platform/addons', body) : api.put(`/platform/addons/${(addon as AddonRow).id}`, body);
     },
     onSuccess: () => {
@@ -287,6 +287,21 @@ function AddonDialog({ addon, onClose }: { addon: AddonRow | 'new' | null; onClo
         <Field label="Unit" htmlFor="ad-unit" optional hint="e.g. per template, per day">
           <Input id="ad-unit" value={v.unitLabel ?? ''} onChange={(e) => setV({ ...v, unitLabel: e.target.value || null })} maxLength={40} />
         </Field>
+        {v.pricing === 'FIXED' && (
+          <Field label="SMS pages per unit" htmlFor="ad-sms" optional hint="Only for an SMS bundle: pages added to the school’s allowance once paid">
+            <Input
+              id="ad-sms"
+              type="number"
+              min={1}
+              max={1_000_000}
+              value={v.smsUnits ?? ''}
+              onChange={(e) => {
+                const n = Math.floor(Number(e.target.value));
+                setV({ ...v, smsUnits: e.target.value && n > 0 ? Math.min(n, 1_000_000) : null });
+              }}
+            />
+          </Field>
+        )}
         <Field label="Order" htmlFor="ad-sort">
           <Input id="ad-sort" type="number" min={0} value={v.sortOrder} onChange={(e) => setV({ ...v, sortOrder: Math.max(0, Number(e.target.value) || 0) })} />
         </Field>

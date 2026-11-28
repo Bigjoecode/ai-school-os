@@ -4997,6 +4997,8 @@ model Addon {
   pricing     String       @default("FIXED")
   priceKobo   Int?
   unitLabel   String?
+  /// SMS bundle: pages each unit adds to the school's allowance for the term it is paid in.
+  smsUnits    Int?
   isActive    Boolean      @default(true)
   sortOrder   Int          @default(0)
   createdAt   DateTime     @default(now())

@@ -193,7 +193,7 @@ export function SmsCard({ s, compact }: { s: SmsAllowance; compact?: boolean }) 
       </div>
       <Meter pct={s.allowance ? (s.used / s.allowance) * 100 : null} className="mt-2" label="SMS used this term" />
       <p className="mt-2 text-[12px] text-muted-foreground">
-        {s.unitsPerStudent} per student × {s.billedStudents.toLocaleString('en-NG')} students, {formatDate(s.windowStart)} – {formatDate(s.windowEnd)}. Unused units don’t roll over.
+        {s.unitsPerStudent} per student × {s.billedStudents.toLocaleString('en-NG')} students{s.bought ? ` + ${s.bought.toLocaleString('en-NG')} from SMS bundles` : ''}, {formatDate(s.windowStart)} – {formatDate(s.windowEnd)}. Unused units don’t roll over.
         {s.line === 'OWN' && ' You send SMS through your own Termii account, which Termii bills you for directly; the included units apply to the AI School OS SMS line.'}
         {s.line === 'NONE' && ' The AI School OS SMS line is not switched on yet.'}
       </p>
